@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G.W.W.9 Gift</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow:hidden;
+ display:flex;justify-content:center;align-items:center;
+ font-family:Arial,sans-serif;color:#eaffea;
+ background:radial-gradient(circle at 50% 15%,#12351f 0%,#07110b 42%,#020403 100%);
+}
+.card{
+ width:90%;max-width:420px;padding:40px 22px;text-align:center;
+ border:1px solid #20e66b55;border-radius:28px;
+ background:linear-gradient(145deg,#101b13,#050806);
+ box-shadow:0 0 35px #00ff6650,inset 0 0 25px #00ff6610;
+}
+h1{color:#65ff91;font-size:30px;text-shadow:0 0 15px #00ff6680}
+p{font-size:18px;color:#c5dfcb}
+.gift{font-size:100px;margin:25px;filter:drop-shadow(0 0 15px #00ff6680);animation:float 2s infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+button{border:1px solid #65ff91;padding:15px 30px;border-radius:14px;font-size:19px;font-weight:bold;cursor:pointer}
+#yes{background:#20d85d;color:#031007;box-shadow:0 0 22px #00ff6680}
+#no{position:fixed;left:58%;top:68%;z-index:10;background:#080b09;color:#75ff9b;box-shadow:0 0 18px #00ff6680;transition:left .14s ease,top .14s ease}
+#result{display:none;text-align:center;animation:appear .9s}
+#result h1{font-size:clamp(48px,12vw,70px);color:#65ff91;text-shadow:0 0 25px #00ff88}
+#result div{font-size:58px}
+@keyframes appear{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<main class="card" id="card">
+ <h1>A little gift for you! 💚</h1>
+ <p>I've got a surprise for you.</p>
+ <p>Would you like to open it?</p>
+ <div class="gift">🎁</div>
+ <button id="yes">YES 💚</button>
+</main>
+<button id="no">NO 🖤</button>
+<section id="result">
+ <h1>G.W.W.9</h1>
+ <div>💚🎁🖤</div>
+ <p>Surprise!</p>
+</section>
+<script>
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+function moveNo(){
+ const m=12;
+ const maxX=Math.max(m,innerWidth-no.offsetWidth-m);
+ const maxY=Math.max(m,innerHeight-no.offsetHeight-m);
+ no.style.left=(m+Math.random()*(maxX-m))+"px";
+ no.style.top=(m+Math.random()*(maxY-m))+"px";
+}
+no.addEventListener("pointerenter",moveNo);
+no.addEventListener("pointerdown",e=>{e.preventDefault();moveNo()});
+document.addEventListener("pointermove",e=>{
+ const r=no.getBoundingClientRect();
+ if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<95)moveNo();
+});
+yes.addEventListener("click",()=>{
+ document.getElementById("card").style.display="none";
+ no.style.display="none";
+ document.getElementById("result").style.display="block";
+});
+window.addEventListener("resize",moveNo);
+moveNo();
+</script>
+</body>
+</html>
